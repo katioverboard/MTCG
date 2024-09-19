@@ -1,28 +1,25 @@
 {
   "format": 1,
   "restore": {
-    "c:\\Users\\katar\\OneDrive\\Dokumente\\Privat\\Uni\\WS_24\\SWEN\\Project\\Project.csproj": {}
+    "C:\\Users\\katar\\OneDrive\\Dokumente\\Privat\\Uni\\WS_24\\SWEN\\Project\\Project.csproj": {}
   },
   "projects": {
-    "c:\\Users\\katar\\OneDrive\\Dokumente\\Privat\\Uni\\WS_24\\SWEN\\Project\\Project.csproj": {
+    "C:\\Users\\katar\\OneDrive\\Dokumente\\Privat\\Uni\\WS_24\\SWEN\\Project\\Project.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "c:\\Users\\katar\\OneDrive\\Dokumente\\Privat\\Uni\\WS_24\\SWEN\\Project\\Project.csproj",
+        "projectUniqueName": "C:\\Users\\katar\\OneDrive\\Dokumente\\Privat\\Uni\\WS_24\\SWEN\\Project\\Project.csproj",
         "projectName": "Project",
-        "projectPath": "c:\\Users\\katar\\OneDrive\\Dokumente\\Privat\\Uni\\WS_24\\SWEN\\Project\\Project.csproj",
+        "projectPath": "C:\\Users\\katar\\OneDrive\\Dokumente\\Privat\\Uni\\WS_24\\SWEN\\Project\\Project.csproj",
         "packagesPath": "C:\\Users\\katar\\.nuget\\packages\\",
-        "outputPath": "c:\\Users\\katar\\OneDrive\\Dokumente\\Privat\\Uni\\WS_24\\SWEN\\Project\\obj\\",
+        "outputPath": "C:\\Users\\katar\\OneDrive\\Dokumente\\Privat\\Uni\\WS_24\\SWEN\\Project\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\katar\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+          "C:\\Users\\katar\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0-windows"
         ],
         "sources": {
-          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {

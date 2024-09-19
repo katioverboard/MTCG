@@ -4,14 +4,16 @@ namespace Project;
 
 public class User
 {
-    private string username;
-    private string password;
+    private string name;
+    private string pwd;
+
+    public string Name{get; private set;}
 
     public string Password{
-        get{return password;}
+        get{return pwd;}
         set{
             // check for changes
-            password = value;
+            pwd = value;
         }
     }
 
@@ -19,14 +21,14 @@ public class User
 
     # region Constructors
 public User(string username, string password){
-        this.username = username;
-        this.password = password;
+        this.name = username;
+        this.pwd = password;
     }
     #endregion
 
     # region Operations
     public void SetNewPassword(string newPassword){
-        this.password = newPassword;
+        this.pwd = newPassword;
     }
     #endregion
 }
