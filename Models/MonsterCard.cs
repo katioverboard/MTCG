@@ -13,3 +13,5 @@ public MonsterCard(string name, int dmg, char type) : base(name, dmg, type)
     #endregion
 
 }
+
+

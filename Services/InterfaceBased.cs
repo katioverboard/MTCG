@@ -13,3 +13,5 @@ public interface ILogin
     void ParticipateInClass();
 
 }
+
+// betterGroup.GetMember(1)?.SubmitsHandIn() // only submit if not nulls
