@@ -6,7 +6,7 @@ public class MonsterCard : Card
 {
     
     #region Constructor
-public MonsterCard(string name, int dmg, char type) : base(name, dmg, type)
+public MonsterCard(string name, int dmg, char cType, char element) : base(name, dmg, 'M', element)
     {
     }
 
