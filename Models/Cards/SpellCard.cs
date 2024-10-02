@@ -6,7 +6,8 @@ public enum SpellType {
     Fire,
     Water,
     Energy,
-    Air
+    Air,
+    Ice
 }
 
 public class SpellCard : Card

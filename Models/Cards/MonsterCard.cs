@@ -6,7 +6,8 @@ public enum MonsterType{
     Goblin,
     Dragon,
     Skeleton,
-    Witch
+    Witch,
+    Necromancer
 }
 
 public class MonsterCard : Card

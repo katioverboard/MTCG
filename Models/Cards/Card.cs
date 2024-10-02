@@ -24,6 +24,16 @@ public abstract class Card
     # region Constructors
     public Card(string name, int dmg, CardType cType)
     {
+        // debug constructor
+        if (string.IsNullOrEmpty(name)){
+            Console.WriteLine("Please provide a name for the card!");
+        }
+        if(dmg < 0){
+            Console.WriteLine("Damage can't be null!");
+        }
+        if(cType != CardType.Monster || cType != CardType.Spell){
+            Console.WriteLine("Please provide a valid Card Type! (Monster or Spell)");
+        }
         this._name = name;
         this._damage = dmg;
         this.CardType = cType;

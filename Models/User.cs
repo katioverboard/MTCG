@@ -8,6 +8,11 @@ public class User
     private string _name;
     public string Name {get {return _name;}}
     private string _pwd;
+    private int _elo;
+    public int Elo {get {return _elo;}}
+
+    private int _coins;
+    public int Coins {get {return _coins;}}
 
     public string Password{
         get{return _pwd;}
@@ -21,12 +26,12 @@ public class User
     public List<Card> Deck {get; private set;} // cards on hand
     #endregion
 
-    public int Age{get; private set;} = 25;
-
     # region Constructors
 public User(string username, string password){
         this._name = username;
         this._pwd = password;
+        this._coins = 50;
+        this._elo = 100;
         this.CardStack = new List<Card>();
         this.Deck = [];
     }
