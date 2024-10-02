@@ -1,16 +1,16 @@
+using System.Windows.Forms.VisualStyles;
+using Project.Models;
+
 namespace Project;
 
 static class Program
 {
-    /// <summary>
-    ///  The main entry point for the application.
-    /// </summary>
-    [STAThread]
     static void Main()
     {
-        // To customize application configuration such as set high DPI settings or default font,
-        // see https://aka.ms/applicationconfiguration.
-        ApplicationConfiguration.Initialize();
-        Application.Run(new Form1());
+        MonsterCard card1 = new MonsterCard("test", 20, MonsterType.Goblin);
+        Console.WriteLine($"New card {card1.Name} created");
+
+        SpellCard card2 = new SpellCard("Fireball", 50, SpellType.Fire);
+        Console.WriteLine($"New spell card {card2.Name} created");
     }    
 }

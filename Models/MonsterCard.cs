@@ -2,12 +2,21 @@ using System;
 
 namespace Project.Models;
 
+public enum MonsterType{
+    Goblin,
+    Dragon,
+    Skeleton,
+    Witch
+}
+
 public class MonsterCard : Card
 {
     
     #region Constructor
-public MonsterCard(string name, int dmg, char cType, char element) : base(name, dmg, 'M', element)
+public MonsterCard(string name, int dmg, MonsterType type) 
+: base(name, dmg, CardType.Monster)
     {
+
     }
 
     #endregion
