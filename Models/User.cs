@@ -22,7 +22,7 @@ public class User
         }
     }
     // card logic
-    public List<Card> CardStack {get; private set;} // all cards
+    public List<Card> Stack {get; private set;} // all cards
     public List<Card> Deck {get; private set;} // cards on hand
     #endregion
 
@@ -32,7 +32,7 @@ public User(string username, string password){
         this._pwd = password;
         this._coins = 50;
         this._elo = 100;
-        this.CardStack = new List<Card>();
+        this.Stack = [];
         this.Deck = [];
     }
     #endregion
@@ -46,13 +46,28 @@ public User(string username, string password){
     #endregion
 
     #region Card Mgmt
+    
+     // list of all cards - return 5 of them
+    public void InitialiseDeck(List<Card> cards){
+        List<Card> userDeck = new List<Card>();
+        Random rnd = new Random();
+        // assign random cards
+          for(int i = 0; i < 5; i++){
+            int cardNumber = rnd.Next(0, cards.Count);
+            userDeck.Add(cards[cardNumber]);
+            cards.Remove(cards[cardNumber]);    // removes card from total stack
+            Console.WriteLine($"Added: {cards[cardNumber].Name} to Deck");
+        }
+        this.Deck = userDeck;  // assign to users stack
+    }
+
     public void AddCardToStack(Card card){
-        CardStack.Add(card);
+        Stack.Add(card);
     }
     public void AddCardToDeck(Card card){
         if(Deck.Count < 5){
             // add if card is available
-            if(CardStack.Contains(card)){
+            if(Stack.Contains(card)){
                 Deck.Add(card);
             }
             else {
@@ -71,8 +86,23 @@ public User(string username, string password){
             Console.WriteLine("Card is not in Deck!");
         }
     }
-    // trade card
+    #endregion
 
+    # region Card Pres
+
+    public void ShowStackCards(){
+        Console.WriteLine("Cards in Stack: ");
+        for(int i = 0; i < this.Deck.Count; i++){
+            Console.WriteLine($"{i}: {Name}");
+        }
+    }
+    public void ShowDeckCards(){
+        Console.WriteLine("Cards in Deck: ");
+        for(int i = 0; i < this.Stack.Count; i++){
+            Console.WriteLine($"{i}: {Name}");
+        }
+
+    }
     #endregion
     #endregion
 }

@@ -1,5 +1,6 @@
 using System.Windows.Forms.VisualStyles;
 using Project.Models;
+using Project.Models.Cards;
 
 namespace Project;
 
@@ -7,10 +8,11 @@ static class Program
 {
     static void Main()
     {
-        MonsterCard card1 = new MonsterCard("test", 20, MonsterType.Goblin);
-        Console.WriteLine($"New card {card1.Name} created");
+        var cards = CardData.InitialiseCards();
 
-        SpellCard card2 = new SpellCard("Fireball", 50, SpellType.Fire);
-        Console.WriteLine($"New spell card {card2.Name} created");
+        // user mgmt
+        User player1 = new User("player1", "1234");
+
+        player1.InitialiseDeck(cards);
     }    
 }

@@ -17,8 +17,6 @@ public abstract class Card
     public int Damage { get { return _damage; } }
 
     public CardType CardType { get; private set; }
-  //   public string ElementType { get; private set; }
-
     #endregion
 
     # region Constructors
@@ -37,7 +35,11 @@ public abstract class Card
         this._name = name;
         this._damage = dmg;
         this.CardType = cType;
-       // this.ElementType = element;
+    }
+
+    public static implicit operator List<object>(Card v)
+    {
+        throw new NotImplementedException();
     }
     #endregion
 }

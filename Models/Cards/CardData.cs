@@ -2,7 +2,7 @@ using System;
 
 namespace Project.Models.Cards;
 
-public static class CardData
+public class CardData
 {
     // returns List with all Cards
     public static List<Card> InitialiseCards(){
@@ -35,4 +35,5 @@ public static class CardData
         return cards;
     }
 
+   
 }
