@@ -1,5 +1,6 @@
 using System;
 using Project.Models;
+using Project.Models.Cards;
 
 namespace Project;
 public enum CardType
@@ -52,6 +53,10 @@ public abstract class Card
     #endregion
 
     # region Card Actions
+
+    public virtual double CalculateDamage(Card defender, CardData cardData){
+        return Damage;  // multiplier: 1
+    }
     public void TakeDamage(User player, int dmg){
         this._health -= dmg;
         if(this._health <= 0){
@@ -60,7 +65,6 @@ public abstract class Card
         }
     }
     public void ResetCard(User player){
-        player.RemoveCardFromDeck(this);
         player.AddCardToStack(this);
         this._health = _maxHealth;
     }

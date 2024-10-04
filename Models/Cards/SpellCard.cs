@@ -1,4 +1,5 @@
 using System;
+using Project.Models.Cards;
 
 namespace Project.Models;
 
@@ -20,5 +21,18 @@ public class SpellCard : Card
     }
 
         public SpellType SpellType { get; private set; }
+
+        #region card actions
+          public override double CalculateDamage(Card defender, CardData cardData)
+    {
+        if(defender is SpellCard defenderSpell){
+            if(cardData.effectiveSpells.TryGetValue((this.SpellType, defenderSpell.SpellType), out double multiplier)){
+                return Damage * multiplier;
+            }
+        }
+        return Damage;  
+    }
+
+        #endregion
 
 }

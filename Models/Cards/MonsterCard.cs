@@ -1,4 +1,5 @@
 using System;
+using Project.Models.Cards;
 
 namespace Project.Models;
 
@@ -24,6 +25,18 @@ public MonsterCard(string name, int dmg, MonsterType type, int health, bool atta
     #endregion
 
     public MonsterType MonsterType { get; private set; }
+
+    # region card moves
+    public override double CalculateDamage(Card defender, CardData cardData)
+    {
+        if(defender is MonsterCard defenderMonster){
+            if(cardData.effectiveMonsters.TryGetValue((this.MonsterType, defenderMonster.MonsterType), out double multiplier)){
+                return Damage * multiplier;
+            }
+        }
+        return Damage;  
+    }
+    #endregion
 
 }
 

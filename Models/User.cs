@@ -111,19 +111,13 @@ public User(string username, string password){
     }
     public void ShowDeckCardsInfo(){
         Console.WriteLine("Cards in Deck: ");
-<<<<<<< HEAD
         Console. WriteLine($"{"Index", -6} {"Name", -20} {"Damage", -10} {"Type", -15} {"Attack 2"}");    // header
         Console.WriteLine(new string('-', 65)); // break
-=======
-        Console. WriteLine($"{"Index", -6} {"Name", -20} {"Damage", -10} {"Type"}");    // header
-        Console.WriteLine(new string('-', 50)); // break
->>>>>>> a37d830ef5d9ef188967108856d279f9152c87e0
 
         for(int i = 0; i < this.Deck.Count; i++){
             Card currentCard = Deck[i];
             // show monster types
             if(currentCard is MonsterCard monsterCard){
-<<<<<<< HEAD
                 if(currentCard.AttackTwo){
                     Console.WriteLine($"{i+1, -6} {monsterCard.Name, -20} {monsterCard.Damage, -10}{monsterCard.MonsterType, -15} Yes");
                 } else{
@@ -137,12 +131,6 @@ public User(string username, string password){
             } else{
             Console.WriteLine($"{i+1, -6} {spellCard.Name, -20} {spellCard.Damage, -10}{spellCard.SpellType, -15} No");
             }
-=======
-            Console.WriteLine($"{i+1, -6} {monsterCard.Name, -20} {monsterCard.Damage, -10}{monsterCard.MonsterType}");
-        }
-        else if(currentCard is SpellCard spellCard){
-            Console.WriteLine($"{i+1, -6} {spellCard.Name, -20} {spellCard.Damage, -10}{spellCard.SpellType}");
->>>>>>> a37d830ef5d9ef188967108856d279f9152c87e0
         }
         }
     }

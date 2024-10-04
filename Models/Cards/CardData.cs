@@ -35,5 +35,35 @@ public class CardData
         return cards;
     }
 
-   
+// effective for spells
+    public Dictionary<(SpellType, SpellType), double> effectiveSpells = new Dictionary<(SpellType, SpellType), double>{
+       // effective against
+        {(SpellType.Water, SpellType.Fire), 1.2},
+        {(SpellType.Fire, SpellType.Ice), 1.2},
+        {(SpellType.Ice, SpellType.Energy), 1.2},
+        {(SpellType.Energy, SpellType.Air), 1.2},
+        {(SpellType.Air, SpellType.Water), 1.2},
+        // weak against
+        {(SpellType.Water, SpellType.Air), 0.8},
+        {(SpellType.Air, SpellType.Energy), 0.8},
+        {(SpellType.Energy, SpellType.Ice), 0.8},
+        {(SpellType.Ice, SpellType.Fire), 0.8},
+        {(SpellType.Fire, SpellType.Water), 0.8}
+    };
+    public Dictionary<(MonsterType, MonsterType), double> effectiveMonsters = new Dictionary<(MonsterType, MonsterType), double>{
+        // effective against
+        {(MonsterType.Goblin, MonsterType.Dragon), 1.2},
+        {(MonsterType.Dragon, MonsterType.Witch), 1.2},
+        {(MonsterType.Witch, MonsterType.Necromancer), 1.2},
+        {(MonsterType.Necromancer, MonsterType.Skeleton), 1.2},
+        {(MonsterType.Skeleton, MonsterType.Goblin), 1.2},
+
+        // weak against
+        {(MonsterType.Goblin, MonsterType.Skeleton), 0.8},
+        {(MonsterType.Skeleton, MonsterType.Necromancer), 0.8},
+        {(MonsterType.Necromancer, MonsterType.Witch), 0.8},
+        {(MonsterType.Witch, MonsterType.Dragon), 0.8},
+        {(MonsterType.Dragon, MonsterType.Goblin), 0.8}
+    };
 }
+
