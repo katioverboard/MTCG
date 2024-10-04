@@ -27,9 +27,12 @@ public class SpellCard : Card
     {
         if(defender is SpellCard defenderSpell){
             if(cardData.effectiveSpells.TryGetValue((this.SpellType, defenderSpell.SpellType), out double multiplier)){
+                Console.WriteLine($"Damage Spell Multi: {Damage*multiplier}");
                 return Damage * multiplier;
             }
         }
+        Console.WriteLine($"Damage: {Damage}");
+
         return Damage;  
     }
 

@@ -31,9 +31,13 @@ public MonsterCard(string name, int dmg, MonsterType type, int health, bool atta
     {
         if(defender is MonsterCard defenderMonster){
             if(cardData.effectiveMonsters.TryGetValue((this.MonsterType, defenderMonster.MonsterType), out double multiplier)){
+                        Console.WriteLine($"Damage Monster-Multi: {Damage*multiplier}");
+
                 return Damage * multiplier;
             }
         }
+                Console.WriteLine($"Damage: {Damage}");
+
         return Damage;  
     }
     #endregion

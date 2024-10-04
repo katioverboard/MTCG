@@ -6,7 +6,11 @@ namespace Project.Services;
 public class GameMenu
 {
     public void ShowMenu(User p1, User p2){
-        Console.WriteLine("Welcome to the Monster Trading Card Game!");
+                    Console.WriteLine("Welcome to the Monster Trading Card Game!");
+        bool exitFlag = true;
+
+do{
+
         Console.WriteLine("1. Show All Cards");
         Console.WriteLine("2. Show Current Deck");
         Console.WriteLine("3. Start Game!");
@@ -14,7 +18,7 @@ public class GameMenu
 
         int choice = int.Parse(Console.ReadLine());
 
-        switch(choice){
+    switch(choice){
     case 1:
         p1.ShowStackCards();
         break;
@@ -33,6 +37,8 @@ public class GameMenu
         Console.WriteLine("Invalid choice, please try again.");
         break;
 }
+} while(exitFlag);
+        
     }
 
 }

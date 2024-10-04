@@ -55,6 +55,7 @@ public abstract class Card
     # region Card Actions
 
     public virtual double CalculateDamage(Card defender, CardData cardData){
+        Console.WriteLine($"Damage: {Damage}");
         return Damage;  // multiplier: 1
     }
     public void TakeDamage(User player, int dmg){
