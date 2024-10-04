@@ -1,4 +1,5 @@
 using System;
+using Project.Models;
 
 namespace Project;
 
@@ -98,8 +99,18 @@ public User(string username, string password){
     }
     public void ShowDeckCardsInfo(){
         Console.WriteLine("Cards in Deck: ");
+        Console. WriteLine($"{"Index", -6} {"Name", -20} {"Damage", -10} {"Type"}");    // header
+        Console.WriteLine(new string('-', 50)); // break
+
         for(int i = 0; i < this.Deck.Count; i++){
-            Console.WriteLine($"{i+1}: {Deck[i].Name} Damage: {Deck[i].Damage}");
+            Card currentCard = Deck[i];
+            // show monster types
+            if(currentCard is MonsterCard monsterCard){
+            Console.WriteLine($"{i+1, -6} {monsterCard.Name, -20} {monsterCard.Damage, -10}{monsterCard.MonsterType}");
+        }
+        else if(currentCard is SpellCard spellCard){
+            Console.WriteLine($"{i+1, -6} {spellCard.Name, -20} {spellCard.Damage, -10}{spellCard.SpellType}");
+        }
         }
     }
     public void ShowDeckCards(){
