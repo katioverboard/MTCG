@@ -32,8 +32,8 @@ public User(string username, string password){
         this._pwd = password;
         this._coins = 50;
         this._elo = 100;
-        this.Stack = [];
-        this.Deck = [];
+        this.Stack = new List<Card>();
+        this.Deck = new List<Card>();
     }
     #endregion
 
@@ -56,7 +56,7 @@ public User(string username, string password){
             int cardNumber = rnd.Next(0, cards.Count);
             userDeck.Add(cards[cardNumber]);
             cards.Remove(cards[cardNumber]);    // removes card from total stack
-            Console.WriteLine($"Added: {cards[cardNumber].Name} to Deck");
+            Console.WriteLine($"Added: {cards[i].Name} to Deck");
         }
         this.Deck = userDeck;  // assign to users stack
     }
@@ -92,16 +92,21 @@ public User(string username, string password){
 
     public void ShowStackCards(){
         Console.WriteLine("Cards in Stack: ");
+        for(int i = 0; i < this.Stack.Count; i++){
+            Console.WriteLine($"{i+1}: {Stack[i].Name}");
+        }
+    }
+    public void ShowDeckCardsInfo(){
+        Console.WriteLine("Cards in Deck: ");
         for(int i = 0; i < this.Deck.Count; i++){
-            Console.WriteLine($"{i}: {Name}");
+            Console.WriteLine($"{i+1}: {Deck[i].Name} Damage: {Deck[i].Damage}");
         }
     }
     public void ShowDeckCards(){
         Console.WriteLine("Cards in Deck: ");
-        for(int i = 0; i < this.Stack.Count; i++){
-            Console.WriteLine($"{i}: {Name}");
+        for(int i = 0; i < this.Deck.Count; i++){
+            Console.WriteLine($"{i+1}: {Deck[i].Name}");
         }
-
     }
     #endregion
     #endregion
