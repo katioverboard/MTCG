@@ -14,11 +14,11 @@ public class MonsterCard : Card
 {
     
     #region Constructor
-public MonsterCard(string name, int dmg, MonsterType type) 
-: base(name, dmg, CardType.Monster)
+public MonsterCard(string name, int dmg, MonsterType type, int health, bool attackTwo) 
+: base(name, dmg, CardType.Monster, health, attackTwo)
     {
         this.MonsterType = type;
-
+        this.AttackTwo = attackTwo;
     }
 
     #endregion

@@ -62,8 +62,18 @@ public User(string username, string password){
         this.Deck = userDeck;  // assign to users stack
     }
 
+// use only for Deck cards
     public void AddCardToStack(Card card){
-        Stack.Add(card);
+        if(Stack.Contains(card) && Deck.Contains(card)){
+            Console.WriteLine("Card cannot be multiplied!");
+        } // move from deck to stack
+        else if(Deck.Contains(card) && !Stack.Contains(card)){
+            Deck.Remove(card);
+            Stack.Add(card);
+        }  // new card
+        else{
+            Stack.Add(card);
+        }
     }
     public void AddCardToDeck(Card card){
         if(Deck.Count < 5){
@@ -91,6 +101,8 @@ public User(string username, string password){
 
     # region Card Pres
 
+    // TODO: Rewrite so cards info can be used for stack
+
     public void ShowStackCards(){
         Console.WriteLine("Cards in Stack: ");
         for(int i = 0; i < this.Stack.Count; i++){
@@ -99,17 +111,26 @@ public User(string username, string password){
     }
     public void ShowDeckCardsInfo(){
         Console.WriteLine("Cards in Deck: ");
-        Console. WriteLine($"{"Index", -6} {"Name", -20} {"Damage", -10} {"Type"}");    // header
-        Console.WriteLine(new string('-', 50)); // break
+        Console. WriteLine($"{"Index", -6} {"Name", -20} {"Damage", -10} {"Type", -15} {"Attack 2"}");    // header
+        Console.WriteLine(new string('-', 65)); // break
 
         for(int i = 0; i < this.Deck.Count; i++){
             Card currentCard = Deck[i];
             // show monster types
             if(currentCard is MonsterCard monsterCard){
-            Console.WriteLine($"{i+1, -6} {monsterCard.Name, -20} {monsterCard.Damage, -10}{monsterCard.MonsterType}");
+                if(currentCard.AttackTwo){
+                    Console.WriteLine($"{i+1, -6} {monsterCard.Name, -20} {monsterCard.Damage, -10}{monsterCard.MonsterType, -15} Yes");
+                } else{
+                 Console.WriteLine($"{i+1, -6} {monsterCard.Name, -20} {monsterCard.Damage, -10}{monsterCard.MonsterType, -15} No");
+
+                }
         }
         else if(currentCard is SpellCard spellCard){
-            Console.WriteLine($"{i+1, -6} {spellCard.Name, -20} {spellCard.Damage, -10}{spellCard.SpellType}");
+            if(currentCard.AttackTwo){
+                    Console.WriteLine($"{i+1, -6} {spellCard.Name, -20} {spellCard.Damage, -10}{spellCard.SpellType, -15} Yes");
+            } else{
+            Console.WriteLine($"{i+1, -6} {spellCard.Name, -20} {spellCard.Damage, -10}{spellCard.SpellType, -15} No");
+            }
         }
         }
     }

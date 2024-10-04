@@ -15,12 +15,17 @@ public abstract class Card
     public string Name { get { return _name; } }
     private int _damage;
     public int Damage { get { return _damage; } }
+    private int _health;
+    public int Health {get {return _health;}}
+    private int _maxHealth; // reset after game
+    public int MaxHealth {get; set;}
+    public bool AttackTwo;
 
     public CardType CardType { get; private set; }
     #endregion
 
     # region Constructors
-    public Card(string name, int dmg, CardType cType)
+    public Card(string name, int dmg, CardType cType, int health, bool attackTwo)
     {
         // debug constructor
         if (string.IsNullOrEmpty(name)){
@@ -35,11 +40,30 @@ public abstract class Card
         this._name = name;
         this._damage = dmg;
         this.CardType = cType;
+        this._health = health;
+        this._maxHealth = health;
+        this.AttackTwo = attackTwo;
     }
 
     public static implicit operator List<object>(Card v)
     {
         throw new NotImplementedException();
     }
+    #endregion
+
+    # region Card Actions
+    public void TakeDamage(User player, int dmg){
+        this._health -= dmg;
+        if(this._health <= 0){
+            Console.WriteLine($"{Name} was defeated! ");
+            ResetCard(player);     // reset health + add to stack
+        }
+    }
+    public void ResetCard(User player){
+        player.RemoveCardFromDeck(this);
+        player.AddCardToStack(this);
+        this._health = _maxHealth;
+    }
+
     #endregion
 }
