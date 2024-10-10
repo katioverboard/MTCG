@@ -26,6 +26,7 @@ do{
         p2.ShowDeckCardsInfo();
         break;
     case 3:
+    // TODO: battle logic
         BattleLogic battle = new BattleLogic();
         battle.StartBattle(p1, p2);
         break;
