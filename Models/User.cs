@@ -128,7 +128,6 @@ public User(string username, string password){
                     Console.WriteLine($"{i+1, -6} {monsterCard.Name, -20} {monsterCard.Damage, -10}{monsterCard.MonsterType, -15} Yes");
                 } else{
                  Console.WriteLine($"{i+1, -6} {monsterCard.Name, -20} {monsterCard.Damage, -10}{monsterCard.MonsterType, -15} No");
-
                 }
         }
         else if(currentCard is SpellCard spellCard){

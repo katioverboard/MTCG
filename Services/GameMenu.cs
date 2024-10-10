@@ -1,5 +1,8 @@
 using System;
 using Project.Logic;
+using Project.Models;
+using Project.Models.Cards;
+using Project.Services;
 
 namespace Project.Services;
 
@@ -7,7 +10,9 @@ public class GameMenu
 {
     public void ShowMenu(User p1, User p2, List<Card> availableCards)
     {
-        Console.WriteLine("Welcome to the Monster Trading Card Game!");
+        Console.WriteLine("\n=============================================================\n");
+        Console.WriteLine("                      WELCOME TO MCTG!                          ");
+        Console.WriteLine("\n=============================================================\n");
         bool exitFlag = true;
         do
         {
@@ -33,7 +38,6 @@ public class GameMenu
                     BattleLogic battle = new BattleLogic();
                     battle.StartBattle(p1, p2);
                     break;
-                    
                 case 2:
                     p1.ShowDeckCardsInfo();
                     break;
