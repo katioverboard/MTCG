@@ -35,7 +35,7 @@ public abstract class Card
         if(dmg < 0){
             Console.WriteLine("Damage can't be null!");
         }
-        if(cType != CardType.Monster || cType != CardType.Spell){
+        if(cType != CardType.Monster && cType != CardType.Spell){
             Console.WriteLine("Please provide a valid Card Type! (Monster or Spell)");
         }
         this._name = name;

@@ -14,6 +14,7 @@ public class User
 
     private int _coins;
     public int Coins {get {return _coins;}}
+    public void BuyPack(){this._coins -= 5; }
 
     public string Password{
         get{return _pwd;}
@@ -31,7 +32,7 @@ public class User
 public User(string username, string password){
         this._name = username;
         this._pwd = password;
-        this._coins = 50;
+        this._coins = 20;
         this._elo = 100;
         this.Stack = new List<Card>();
         this.Deck = new List<Card>();
@@ -104,10 +105,15 @@ public User(string username, string password){
     // TODO: Rewrite so cards info can be used for stack
 
     public void ShowStackCards(){
+        if(!this.Stack.Any()){
+            Console.WriteLine("No Cards in Stack!");
+            return;
+        }
         Console.WriteLine("Cards in Stack: ");
         for(int i = 0; i < this.Stack.Count; i++){
             Console.WriteLine($"{i+1}: {Stack[i].Name}");
         }
+        Console.WriteLine(); // break;
     }
     public void ShowDeckCardsInfo(){
         Console.WriteLine("Cards in Deck: ");
@@ -133,12 +139,15 @@ public User(string username, string password){
             }
         }
         }
+        Console.WriteLine(); // break
     }
+    // for game start:
     public void ShowDeckCards(){
-        Console.WriteLine("Cards in Deck: ");
+        Console.WriteLine($"{this._name} is playing with:");
         for(int i = 0; i < this.Deck.Count; i++){
             Console.WriteLine($"{i+1}: {Deck[i].Name}");
         }
+        Console.WriteLine(); // break
     }
     #endregion
     #endregion
