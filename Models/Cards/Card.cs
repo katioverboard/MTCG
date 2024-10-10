@@ -54,10 +54,12 @@ public abstract class Card
 
     # region Card Actions
 
+    // basic multiplier
     public virtual double CalculateDamage(Card defender, CardData cardData){
         Console.WriteLine($"Damage: {Damage}");
         return Damage;  // multiplier: 1
     }
+    // player = spieler, dessen Karte angegriffen wird
     public void TakeDamage(User player, int dmg){
         this._health -= dmg;
         if(this._health <= 0){
