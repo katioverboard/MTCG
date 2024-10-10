@@ -10,6 +10,7 @@ public class GameMenu
 {
     public void ShowMenu(User p1, User p2, List<Card> availableCards)
     {
+        // TODO: switch cards
         Console.WriteLine("\n=============================================================\n");
         Console.WriteLine("                      WELCOME TO MCTG!                          ");
         Console.WriteLine("\n=============================================================\n");
@@ -19,14 +20,15 @@ public class GameMenu
             Console.WriteLine("1. Start Game!");
             Console.WriteLine("2. Show Current Deck");
             // TODO: Update View 
-            if(p1.Coins >= 5)
+            if (p1.Coins >= 5)
                 Console.WriteLine("3. Buy Package");
-            
-            if(p1.Stack.Any()){
+
+            if (p1.Stack.Any())
+            {
                 Console.WriteLine("4. Show Stack Cards");
                 Console.WriteLine("5. Get Cards from Stack");
             }
-                
+
             Console.WriteLine("9. Exit");
 
             int choice = int.Parse(Console.ReadLine());
@@ -34,7 +36,6 @@ public class GameMenu
             switch (choice)
             {
                 case 1:
-                // TODO: battle logic
                     BattleLogic battle = new BattleLogic();
                     battle.StartBattle(p1, p2);
                     break;
@@ -49,6 +50,7 @@ public class GameMenu
                     p1.ShowStackCards();
                     break;
                 case 5:
+                // TODO: Switch cards
                     break;
                 case 9:
                     Console.WriteLine("Thank you for playing!");

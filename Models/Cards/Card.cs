@@ -14,12 +14,12 @@ public abstract class Card
     # region Get - Set
     private string _name;
     public string Name { get { return _name; } }
-    private int _damage;
-    public int Damage { get { return _damage; } }
-    private int _health;
-    public int Health {get {return _health;}}
-    private int _maxHealth; // reset after game
-    public int MaxHealth {get; set;}
+    private double _damage;
+    public double Damage { get { return _damage; } }
+    private double _health;
+    public double Health { get { return _health; } }
+    private double _maxHealth; // reset after game
+    public double MaxHealth { get; set; }
     public bool AttackTwo;
 
     public CardType CardType { get; private set; }
@@ -29,13 +29,16 @@ public abstract class Card
     public Card(string name, int dmg, CardType cType, int health, bool attackTwo)
     {
         // debug constructor
-        if (string.IsNullOrEmpty(name)){
+        if (string.IsNullOrEmpty(name))
+        {
             Console.WriteLine("Please provide a name for the card!");
         }
-        if(dmg < 0){
+        if (dmg < 0)
+        {
             Console.WriteLine("Damage can't be null!");
         }
-        if(cType != CardType.Monster && cType != CardType.Spell){
+        if (cType != CardType.Monster && cType != CardType.Spell)
+        {
             Console.WriteLine("Please provide a valid Card Type! (Monster or Spell)");
         }
         this._name = name;
@@ -55,19 +58,23 @@ public abstract class Card
     # region Card Actions
 
     // basic multiplier
-    public virtual double CalculateDamage(Card defender, CardData cardData){
+    public virtual double CalculateDamage(Card defender, CardData cardData)
+    {
         Console.WriteLine($"Damage: {Damage}");
         return Damage;  // multiplier: 1
     }
     // player = spieler, dessen Karte angegriffen wird
-    public void TakeDamage(User player, int dmg){
+    public void TakeDamage(User player, double dmg)
+    {
         this._health -= dmg;
-        if(this._health <= 0){
+        if (this._health <= 0)
+        {
             Console.WriteLine($"{Name} was defeated! ");
             ResetCard(player);     // reset health + add to stack
         }
     }
-    public void ResetCard(User player){
+    public void ResetCard(User player)
+    {
         player.AddCardToStack(this);
         this._health = _maxHealth;
     }
