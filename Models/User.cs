@@ -107,7 +107,8 @@ public class User
             Console.WriteLine("Deck is Full!");
         }
     }
-    public void RemoveCardFromStack(Card card){
+    public void RemoveCardFromStack(Card card)
+    {
         if (Stack.Contains(card))
         {
             Stack.Remove(card);
@@ -127,6 +128,46 @@ public class User
         {
             Console.WriteLine("Card is not in Deck!");
         }
+    }
+
+    public void TradeCards(User player)
+    {
+        Console.WriteLine("Choose a card you'd like to trade:\n");
+        this.ShowStackCards();
+        int choice = int.Parse(Console.ReadLine()) - 1;
+        Console.WriteLine("Would you like to trade this card?\n");
+        Card currentCard = Stack[choice];
+        // display card
+        if (currentCard is MonsterCard monsterCard)
+        {
+            if (monsterCard.AttackTwo)
+            {
+                Console.WriteLine($" {monsterCard.Name,-20} {monsterCard.Damage,-10}{monsterCard.MonsterType,-15} Attack Two");
+            }
+            else
+            {
+                Console.WriteLine($" {monsterCard.Name,-20} {monsterCard.Damage,-10}{monsterCard.MonsterType,-15} Single Attack");
+            }
+        }
+        else if (currentCard is SpellCard spellCard)
+        {
+            if (spellCard.AttackTwo)
+            {
+                Console.WriteLine($"{spellCard.Name,-20} {spellCard.Damage,-10}{spellCard.SpellType,-15} Attack Two");
+            }
+            else
+            {
+                Console.WriteLine($"{spellCard.Name,-20} {spellCard.Damage,-10}{spellCard.SpellType,-15} Single Attack");
+
+            }
+        }
+        // display card
+        Console.WriteLine("Yes (1)\t No (2)\n");
+        int tradeChoice = int.Parse(Console.ReadLine());
+        if(tradeChoice == 2){
+            return;
+        }
+
     }
     #endregion
 
