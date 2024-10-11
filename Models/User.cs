@@ -130,7 +130,7 @@ public class User
         }
     }
 
-    public void TradeCards(User player)
+    public void TradeCards(User trader)
     {
         Console.WriteLine("Choose a card you'd like to trade:\n");
         this.ShowStackCards();
@@ -164,10 +164,49 @@ public class User
         // display card
         Console.WriteLine("Yes (1)\t No (2)\n");
         int tradeChoice = int.Parse(Console.ReadLine());
-        if(tradeChoice == 2){
+        if (tradeChoice == 2)
+        {
             return;
         }
-
+        List<Card> tradeCards = [];
+        for (int i = 0; i < trader.Stack.Count; i++)
+        {
+            if (trader.Stack[i].Damage >= currentCard.Damage)
+                tradeCards.Append(trader.Stack[i]);
+        }
+        if (!tradeCards.Any())
+        {
+            Console.WriteLine("No cards to trade!\n");
+        }
+        else
+        {
+            Console.WriteLine("Which card would you like to trade?\n");
+            for (int j = 0; j < tradeCards.Count; j++)
+            {
+                if (tradeCards[j] is MonsterCard monsterCardTrade)
+                {
+                    if (monsterCardTrade.AttackTwo)
+                    {
+                        Console.WriteLine($" {monsterCardTrade.Name,-20} {monsterCardTrade.Damage,-10}{monsterCardTrade.MonsterType,-15} Attack Two");
+                    }
+                    else
+                    {
+                        Console.WriteLine($" {monsterCardTrade.Name,-20} {monsterCardTrade.Damage,-10}{monsterCardTrade.MonsterType,-15} Single Attack");
+                    }
+                }
+                else if (tradeCards[j] is SpellCard spellCardTrade)
+                {
+                    if (spellCardTrade.AttackTwo)
+                    {
+                        Console.WriteLine($"{spellCardTrade.Name,-20} {spellCardTrade.Damage,-10}{spellCardTrade.SpellType,-15} Attack Two");
+                    }
+                    else
+                    {
+                        Console.WriteLine($"{spellCardTrade.Name,-20} {spellCardTrade.Damage,-10}{spellCardTrade.SpellType,-15} Single Attack");
+                    }
+                }
+            }
+        }
     }
     #endregion
 
@@ -179,7 +218,7 @@ public class User
     {
         if (!this.Stack.Any())
         {
-            Console.WriteLine("No Cards in Stack!");
+            Console.WriteLine("Opponent has no valid cards!");
             return;
         }
         Console.WriteLine("Cards in Stack: ");
