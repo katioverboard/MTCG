@@ -11,9 +11,9 @@ public class GameMenu
     public void ShowMenu(User p1, User p2, List<Card> availableCards)
     {
         // TODO: switch cards
-        Console.WriteLine("\n=============================================================\n");
+        Console.WriteLine(new string('=', 65)); // break
         Console.WriteLine("                      WELCOME TO MCTG!                          ");
-        Console.WriteLine("\n=============================================================\n");
+        Console.WriteLine(new string('=', 65)); // break
         bool exitFlag = true;
         do
         {
@@ -41,16 +41,21 @@ public class GameMenu
                     break;
                 case 2:
                     p1.ShowDeckCardsInfo();
+                    Console.WriteLine(new string('-', 65)); // break
                     break;
                 case 3:
                     BuyCards package = new BuyCards();
                     package.BuyCardsMenu(p1, availableCards);
+                    Console.WriteLine(new string('-', 65)); // break
+
                     break;
                 case 4:
                     p1.ShowStackCards();
+                    Console.WriteLine(new string('-', 65)); // break
+
                     break;
                 case 5:
-                // TODO: Switch cards
+                    // TODO: Switch cards
                     break;
                 case 9:
                     Console.WriteLine("Thank you for playing!");

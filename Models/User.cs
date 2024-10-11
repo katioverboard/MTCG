@@ -107,6 +107,16 @@ public class User
             Console.WriteLine("Deck is Full!");
         }
     }
+    public void RemoveCardFromStack(Card card){
+        if (Stack.Contains(card))
+        {
+            Stack.Remove(card);
+        }
+        else
+        {
+            Console.WriteLine("Card is not in Stack!");
+        }
+    }
     public void RemoveCardFromDeck(Card card)
     {
         if (Deck.Contains(card))

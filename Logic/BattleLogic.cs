@@ -14,9 +14,9 @@ public class BattleLogic
         CardData cardData = new CardData(); // to calculate dmg
         BattleScreen battleScreen = new BattleScreen();
         // Console.Clear();
-        Console.WriteLine("\n=============================================================\n");
+        Console.WriteLine(new string('=', 65)); // break
         Console.WriteLine("                           FIGHT!                                ");
-        Console.WriteLine("\n=============================================================\n");
+        Console.WriteLine(new string('=', 65)); // break
         bool gameOver = false;
         while (!gameOver)
         {
@@ -24,9 +24,9 @@ public class BattleLogic
             PickAttacker(p1, p2);   // p1 turn to attack
             gameOver = GameOverCheck(p1, p2);
 
-            battleScreen.ShowCards(p1, p2);
-            PickAttacker(p2, p1);   // p2 turn to attack
-            gameOver = GameOverCheck(p1, p2);
+            //battleScreen.ShowCards(p1, p2);
+            //PickAttacker(p2, p1);   // p2 turn to attack
+            //gameOver = GameOverCheck(p1, p2);
 
         }
         return;
@@ -36,7 +36,6 @@ public class BattleLogic
         CardData cardData = new CardData(); // to calculate dmg
         Console.WriteLine($"{p1.Name} Turn:\n Choose a Card to play (1-{p1.Deck.Count})");
         int attacker = int.Parse(Console.ReadLine()) - 1;
-        Console.WriteLine($"Card chosen: {attacker}");
         Console.WriteLine($"Whom to attack? (1- {p2.Deck.Count})");
         int defender = int.Parse(Console.ReadLine()) - 1;
 
@@ -52,7 +51,10 @@ public class BattleLogic
             Console.WriteLine($"{p2.Name} has won the duel!\n");
             p2.SetElo(20);
             p1.SetElo(-10);
+            WinCard(p2, p1);    // winner - loser
             WinCoins(p2);
+            Console.WriteLine(new string('-', 65)); // break
+
             return true;
         }
         else if (p2.Deck.Count == 0)
@@ -60,7 +62,10 @@ public class BattleLogic
             Console.WriteLine($"{p1.Name} has won the duel!\n");
             p1.SetElo(20);
             p2.SetElo(-10);
+            WinCard(p1, p2);    // winner - loser
             WinCoins(p1);
+            Console.WriteLine(new string('-', 65)); // break
+
             return true;
         }
         return false;
@@ -72,5 +77,15 @@ public class BattleLogic
         int winCoins = rnd.Next(1, 10);
         player.SetCoins(winCoins);
         Console.WriteLine($"{player.Name} has won {winCoins} coins!\n");
+    }
+
+    private void WinCard(User winner, User loser)
+    {
+        Random rnd = new Random();
+        int winCard = rnd.Next(0, loser.Stack.Count);
+
+        Console.WriteLine($"{winner.Name} has won: {loser.Stack[winCard].Name}!\n");
+        winner.AddCardToStack(loser.Stack[winCard]);
+        loser.RemoveCardFromStack(loser.Stack[winCard]);
     }
 }
