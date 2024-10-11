@@ -7,7 +7,7 @@ using Project.Models;
 using Project.Services;
 using System.Collections.Generic;
 
-namespace Project
+namespace Project.Server
 {
     public class HttpServer
     {
@@ -120,7 +120,6 @@ namespace Project
             return requestBody.ToString();
         }
         // PARSE USER DATA
-
         private (string Username, string Password) ParseUserData(string requestBody)
         {
             var parameters = requestBody.Split('&');

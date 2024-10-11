@@ -26,7 +26,8 @@ public class GameMenu
             if (p1.Stack.Any())
             {
                 Console.WriteLine("4. Show Stack Cards");
-                Console.WriteLine("5. Get Cards from Stack");
+                // Console.WriteLine("5. Get Cards from Stack");
+                Console.WriteLine("6. Trade Cards");
             }
 
             Console.WriteLine("9. Exit");
@@ -47,15 +48,18 @@ public class GameMenu
                     BuyCards package = new BuyCards();
                     package.BuyCardsMenu(p1, availableCards);
                     Console.WriteLine(new string('-', 65)); // break
-
                     break;
                 case 4:
                     p1.ShowStackCards();
                     Console.WriteLine(new string('-', 65)); // break
-
                     break;
                 case 5:
-                    // TODO: Switch cards
+                    // TODO: Switch cards from stack
+                    Console.WriteLine(new string('-', 65)); // break
+                    break;
+                case 6:
+                    p1.TradeCards(p2);
+                    Console.WriteLine(new string('-', 65)); // break
                     break;
                 case 9:
                     Console.WriteLine("Thank you for playing!");

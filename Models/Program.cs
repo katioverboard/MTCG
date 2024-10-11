@@ -3,7 +3,7 @@ using System.Net.Sockets;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms.VisualStyles;
-using Project.Models;
+using Project.Server;
 using Project.Models.Cards;
 using Project.Services;
 
