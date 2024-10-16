@@ -25,79 +25,102 @@ namespace Project.Server
                 using var writer = new StreamWriter(client.GetStream()) { AutoFlush = true };
                 using var reader = new StreamReader(client.GetStream());
 
-                string? line = reader.ReadLine();
-                var httpParts = line.Split(' ');
-                var method = httpParts[0];
-                var path = httpParts[1];
-                var version = httpParts[2];
-                Console.WriteLine($"Method: {method}, Path: {path}, Version: {version}");
-
-                int contentLength = 0;
-                while ((line = reader.ReadLine()) != null)
-                {
-                    if (line.Length == 0)
-                        break;  // end of headers
-
-                    var headerParts = line.Split(':');
-                    var headerName = headerParts[0];
-                    var headerValue = headerParts[1].Trim();
-                    Console.WriteLine($"Header: {headerName}={headerValue}");
-                    if (headerName == "Content-Length")
-                    {
-                        contentLength = int.Parse(headerValue);
-                    }
-                }
+                string method, path;
+                int contentLength;
+                ParseRequest(reader, out method, out path, out contentLength);
                 // register
                 if (method == "POST" && path == "/register")
                 {
-                    string requestBody = ReadRequestBody(reader, contentLength);
-                    var userData = ParseUserData(requestBody);
-
-                    if (RegisterUser(userData))
-                    {
-                        writer.WriteLine("HTTP/1.1 200 OK");
-                        writer.WriteLine("Content-Type: text/plain");
-                        writer.WriteLine();
-                        writer.WriteLine("Registration Successful");
-                    }
-                    else
-                    {
-                        writer.WriteLine("HTTP/1.1 400 Bad Request");
-                        writer.WriteLine("Content-Type: text/plain");
-                        writer.WriteLine();
-                        writer.WriteLine("User already exists!");
-                    }
+                    HandleRegister(writer, reader, contentLength);
                 }
                 // login
                 else if (method == "POST" && path == "/login")
                 {
-                    string requestBody = ReadRequestBody(reader, contentLength);
-                    var userData = ParseUserData(requestBody);
-
-                    if (LoginUser(userData))
-                    {
-                        writer.WriteLine("HTTP/1.1 200 OK");
-                        writer.WriteLine("Content-Type: text/plain");
-                        writer.WriteLine();
-                        writer.WriteLine("Login successful!");
-                    }
-                    else
-                    {
-                        writer.WriteLine("HTTP/1.1 401 Unauthorized");
-                        writer.WriteLine("Content-Type: text/plain");
-                        writer.WriteLine();
-                        writer.WriteLine("Invalid username or password");
-                    }
+                    HandleLogin(writer, reader, contentLength);
                 }
                 else
                 {
-                    writer.WriteLine("HTTP/1.1 404 Not Found");
-                    writer.WriteLine("Content-Type: text/plain");
-                    writer.WriteLine();
-                    writer.WriteLine("Unknown path");
+                    HandleUnknown(writer);
                 }
             }
         }
+
+        private static void ParseRequest(StreamReader reader, out string method, out string path, out int contentLength)
+        {
+            string? line = reader.ReadLine();
+            var httpParts = line.Split(' ');
+            method = httpParts[0];
+            path = httpParts[1];
+            var version = httpParts[2];
+            Console.WriteLine($"Method: {method}, Path: {path}, Version: {version}");
+
+            contentLength = 0;
+            while ((line = reader.ReadLine()) != null)
+            {
+                if (line.Length == 0)
+                    break;  // end of headers
+
+                var headerParts = line.Split(':');
+                var headerName = headerParts[0];
+                var headerValue = headerParts[1].Trim();
+                Console.WriteLine($"Header: {headerName}={headerValue}");
+                if (headerName == "Content-Length")
+                {
+                    contentLength = int.Parse(headerValue);
+                }
+            }
+        }
+
+        private void HandleRegister(StreamWriter writer, StreamReader reader, int contentLength)
+        {
+            string requestBody = ReadRequestBody(reader, contentLength);
+            var userData = ParseUserData(requestBody);
+
+            if (RegisterUser(userData))
+            {
+                writer.WriteLine("HTTP/1.1 200 OK");
+                writer.WriteLine("Content-Type: text/plain");
+                writer.WriteLine();
+                writer.WriteLine("Registration Successful");
+            }
+            else
+            {
+                writer.WriteLine("HTTP/1.1 400 Bad Request");
+                writer.WriteLine("Content-Type: text/plain");
+                writer.WriteLine();
+                writer.WriteLine("User already exists!");
+            }
+        }
+
+        private static void HandleUnknown(StreamWriter writer)
+        {
+            writer.WriteLine("HTTP/1.1 404 Not Found");
+            writer.WriteLine("Content-Type: text/plain");
+            writer.WriteLine();
+            writer.WriteLine("Unknown path");
+        }
+
+        private void HandleLogin(StreamWriter writer, StreamReader reader, int contentLength)
+        {
+            string requestBody = ReadRequestBody(reader, contentLength);
+            var userData = ParseUserData(requestBody);
+
+            if (LoginUser(userData))
+            {
+                writer.WriteLine("HTTP/1.1 200 OK");
+                writer.WriteLine("Content-Type: text/plain");
+                writer.WriteLine();
+                writer.WriteLine("Login successful!");
+            }
+            else
+            {
+                writer.WriteLine("HTTP/1.1 401 Unauthorized");
+                writer.WriteLine("Content-Type: text/plain");
+                writer.WriteLine();
+                writer.WriteLine("Invalid username or password");
+            }
+        }
+
         // GET REQUEST BODY
         private string ReadRequestBody(StreamReader reader, int contentLength)
         {

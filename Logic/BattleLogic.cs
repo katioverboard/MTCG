@@ -24,9 +24,9 @@ public class BattleLogic
             PickAttacker(p1, p2);   // p1 turn to attack
             gameOver = GameOverCheck(p1, p2);
 
-            //battleScreen.ShowCards(p1, p2);
-            //PickAttacker(p2, p1);   // p2 turn to attack
-            //gameOver = GameOverCheck(p1, p2);
+            battleScreen.ShowCards(p1, p2);
+            PickAttacker(p2, p1);   // p2 turn to attack
+            gameOver = GameOverCheck(p1, p2);
 
         }
         return;
